@@ -1,0 +1,36 @@
+### Run `npm run watch`, then send these with the VS Code REST Client or IntelliJ HTTP client.
+@host = http://localhost:4004/procurement
+
+### alice creates a requisition (2 x 1,200 EUR goes to an Approver)
+# @name created
+POST {{host}}/PurchaseRequisitions
+Authorization: Basic alice:alice
+Content-Type: application/json
+
+{ "title": "Handheld scanners", "costCenter": "CC-1000", "supplier_ID": "10100002",
+  "items": [ { "description": "Zebra TC22", "quantity": 2, "unitPrice": 1200 } ] }
+
+### alice submits it
+POST {{host}}/PurchaseRequisitions({{created.response.body.ID}})/ProcurementService.submit
+Authorization: Basic alice:alice
+Content-Type: application/json
+
+{}
+
+### bob approves it
+POST {{host}}/PurchaseRequisitions({{created.response.body.ID}})/ProcurementService.approve
+Authorization: Basic bob:bob
+Content-Type: application/json
+
+{ "comment": "Budget confirmed" }
+
+### the audit trail
+GET {{host}}/ApprovalSteps?$filter=parent_ID eq {{created.response.body.ID}}&$orderby=at
+Authorization: Basic carol:carol
+
+### dave imports suppliers from S/4HANA (mocked locally, real sandbox with --profile sandbox)
+POST {{host}}/importSuppliers
+Authorization: Basic dave:dave
+Content-Type: application/json
+
+{ "maxPages": 2 }
