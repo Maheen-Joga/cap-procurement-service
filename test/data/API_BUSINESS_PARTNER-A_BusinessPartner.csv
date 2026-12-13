@@ -1,0 +1,7 @@
+BusinessPartner;BusinessPartnerFullName;BusinessPartnerCategory;BusinessPartnerIsBlocked;CreationDate;LastChangeDate
+10100001;Berliner Bürobedarf GmbH & Co. KG;2;false;2024-02-01;2026-11-30
+10100003;Altlast Handels KG;2;true;2023-05-10;2026-10-02
+17100001;Domestic US Supplier 1;2;false;2019-07-11;2026-09-14
+17100002;Domestic US Supplier 2;2;true;2019-07-11;2026-09-14
+9980000001;Inlandskunde DE 1;2;false;2020-01-20;
+1000000;Jane Example;1;false;2020-01-20;2025-03-03
