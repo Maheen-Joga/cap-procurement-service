@@ -1,0 +1,4 @@
+ID;name;category;blocked;source
+10100001;Berliner Bürobedarf GmbH;2;false;Manual
+10100002;Spree Logistik AG;2;false;Manual
+10100003;Altlast Handels KG;2;true;Manual

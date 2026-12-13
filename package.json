@@ -1,0 +1,49 @@
+{
+  "name": "cap-procurement-service",
+  "version": "1.0.0",
+  "description": "Purchase requisition approvals on SAP CAP: OData V4, an amount-based approval matrix, segregation of duties and supplier import from the SAP S/4HANA Business Partner API.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "lint": "cds compile srv --to edmx > /dev/null && echo model ok"
+  },
+  "dependencies": {
+    "@sap/cds": "^10",
+    "@cap-js/sqlite": "^3"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1",
+    "@sap/cds-dk": "^10"
+  },
+  "cds": {
+    "requires": {
+      "db": { "kind": "sqlite", "credentials": { "url": ":memory:" } },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": { "password": "alice", "roles": ["Requester"], "attr": { "costCenter": ["CC-1000"] } },
+          "bob":   { "password": "bob",   "roles": ["Requester", "Approver"], "attr": { "costCenter": ["CC-1000"] } },
+          "carol": { "password": "carol", "roles": ["Approver", "Director"] },
+          "dave":  { "password": "dave",  "roles": ["Buyer"] }
+        }
+      },
+      "API_BUSINESS_PARTNER": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_BUSINESS_PARTNER",
+        "[sandbox]": {
+          "credentials": {
+            "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER"
+          }
+        }
+      }
+    },
+    "procurement": {
+      "autoApproveBelow": 1000,
+      "directorFrom": 25000
+    }
+  }
+}
